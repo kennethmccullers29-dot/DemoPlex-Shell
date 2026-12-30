@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>msn.com</title>
+<style>
+@font-face { font-family: Franklin; src: url(/font.ttf); font-weight: 100 900; }
+* { box-sizing: border-box; }
+html { min-height: 100%; background: #fff; }
+body { margin: 0; min-height: 100vh; font: 12px/1.15 Franklin, sans-serif; color: #1b3f73; letter-spacing: .4px;
+  background: radial-gradient(420px 260px at 0 0, #7fb6f4, transparent 75%), radial-gradient(700px 420px at 105% 85%, #b9d8f8, transparent 70%),
+    linear-gradient(100deg, #b9cdf6 0, #dcdcfa 150px, #f4f6fd90 240px, transparent 45%); }
+a { color: inherit; text-decoration: none; }
+a:hover { text-decoration: underline; color: #e07800; }
+a:focus-visible, button:focus-visible { outline: 2px solid #ff9a2e; outline-offset: 1px; }
+.all { display: grid; grid-template-columns: 162px minmax(380px, 1fr) 200px; gap: 0 20px; max-width: 1760px; padding: 8px 14px 30px 0; }
+.logo { display: block; width: 170px; height: 62px; background: url(/logo.png); -webkit-mask: linear-gradient(90deg, #000 85%, transparent), linear-gradient(#000 80%, transparent); -webkit-mask-composite: source-in; }
+nav, .day { padding-left: 21px; }
+.day { font-size: 11px; color: #111; margin: 4px 0 14px; }
+nav a { display: block; margin: 1.4px 0; }
+nav a.hot { color: #0b7048; font-weight: 600; }
+nav hr { border: 0; border-top: 1px solid #a9c3e6; margin: 8px 0; width: 112px; }
+nav h2 { margin: 18px 0 2px; font-size: 11px; } nav .far a { font-size: 11px; color: #3f7fd0; }
+h2 { font-size: 13px; font-weight: 500; margin: 0; color: #1b5fae; }
+.hero { position: relative; height: clamp(270px, 30vw, 460px); border-radius: 6px 0 0 0; overflow: hidden; color: #fff; background: #3f86cf;
+  -webkit-mask: linear-gradient(90deg, #000 72%, transparent 99%), linear-gradient(#000 88%, transparent); -webkit-mask-composite: source-in; }
+.hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .5s; }
+.hero .shade { position: absolute; inset: 0; background: linear-gradient(90deg, #08204ecc, #08204e55 50%, transparent 80%); }
+.hero .words { position: absolute; left: 18px; top: 16px; width: 62%; text-shadow: 1px 2px 4px #001a40; }
+.words h1, .words p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.hero h1 { font-size: 22px; font-weight: 600; line-height: 1.08; margin: 0 0 10px; letter-spacing: 0; }
+.hero p { margin: 0 0 6px; font-weight: 600; line-height: 1.35; max-width: 270px; }
+.hero .turn { position: absolute; left: 16px; bottom: 30px; display: flex; gap: 8px; }
+.turn[hidden] { display: none !important; }
+.turn button { width: 27px; height: 27px; border-radius: 50%; border: 1px solid #ffffffb0; color: #fff; font: 11px/1 sans-serif; cursor: pointer;
+  background: radial-gradient(circle at 35% 25%, #ffffffd0, #9ab7d470 60%, #6f93b880); text-shadow: 0 1px 2px #123; }
+.turn button:hover { background-color: #7fb6f4; }
+section.news { display: grid; grid-template-columns: 102px 1fr; gap: 0 6px; margin-top: 12px; padding: 0 0 6px; }
+section.news h2 { grid-column: 2; padding: 2px 0; border-top: 1px solid #a9c3e6; background: linear-gradient(90deg, #d7e4f7, transparent); }
+section.news figure { grid-column: 1; grid-row: 1 / 3; margin: 0; }
+section.news figure span { display: block; width: 102px; height: 78px; padding: 3px; border-radius: 4px; border: 1px solid #9dbbe0; background: linear-gradient(#fff, #cddcf0); box-shadow: 0 1px 3px #5b84b880; }
+section.news img { width: 100%; height: 100%; object-fit: cover; border-radius: 2px; display: block; }
+section.news figcaption { font-weight: 600; margin-top: 5px; color: #14509c; line-height: 1.2; }
+ul { list-style: none; margin: 5px 0 0; padding: 0; }
+li { position: relative; padding-left: 11px; margin-bottom: 4px; color: #1f66b8; line-height: 1.25; }
+li::before { content: ""; position: absolute; left: 1px; top: 5px; width: 5px; height: 5px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #bfe0ff, #2f78cc); }
+aside > div { margin-bottom: 22px; }
+aside h2 { margin-bottom: 3px; } aside li { color: #4c5a6c; } aside li:nth-child(3n+1) { color: #e07800; }
+.up { padding-left: 34px; } .up .one { display: flex; gap: 9px; margin-top: 4px; color: #4c5a6c; }
+.up img { width: 52px; height: 62px; object-fit: cover; -webkit-box-reflect: below 1px linear-gradient(transparent 65%, #0004); }
+.find { padding-left: 34px; padding-top: 12px; } .find div { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 8px; font-size: 10px; letter-spacing: 0; color: #14233c; }
+.tile { display: flex; gap: 10px; padding-left: 34px; line-height: 1.25; color: #3f7fd0; } .tile b { color: #14509c; }
+.tile i { flex: none; width: 46px; height: 42px; border-radius: 3px; background: linear-gradient(135deg, #0d1f78, #3a5bd8); box-shadow: 0 2px 4px #0003; display: grid; place-items: end center; }
+.tile svg { width: 38px; height: 34px; }
+.none { color: #5b6b80; padding: 6px 0; }
+@media (prefers-reduced-motion: reduce) { .hero img { transition: none; } }
+</style>
+<div class="all">
+<div>
+  <a class="logo" href="/" aria-label="msn"></a>
+  <div class="day" id="day"></div>
+  <nav id="links"></nav>
+</div>
+<main>
+  <div class="hero" id="hero"><img alt="" id="pic"><div class="shade"></div>
+    <div class="words"><h1 id="big">Getting the news&hellip;</h1><p id="more"></p><a id="read" hidden>Read story&hellip;</a></div>
+    <div class="turn" id="turn" hidden><button aria-label="Story before">&#9664;</button><button aria-label="Next story">&#9654;</button></div></div>
+  <section class="news" id="news"><h2>Top Headlines</h2><figure></figure><ul></ul></section>
+  <section class="news" id="sport"><h2>Sports Stories</h2><figure></figure><ul></ul></section>
+  <section class="news" id="money"><h2>MSN Money News</h2><figure></figure><ul></ul></section>
+</main>
+<aside>
+  <div><h2>Today on MSN</h2><ul id="today"></ul></div>
+  <div class="up"><h2>Live it Up</h2><ul id="up"></ul><div id="one"></div></div>
+  <div class="find"><h2>Find</h2><div id="find"></div></div>
+  <div class="tile"><i><svg viewBox="0 0 38 34"><path d="M1 30 9 20l6 5 8-14 6 6 8-14" fill="none" stroke="#7dffb0" stroke-width="2.5"/></svg></i>
+    <span><b>Market Summary</b><br><a href="https://www.msn.com/en-us/money/markets">See how the markets are doing today&hellip; more</a></span></div>
+  <div class="tile"><i style="background:linear-gradient(135deg,#ffb400,#ffe28a)"><svg viewBox="0 0 38 34"><path d="M8 12h22l-3 20H11zM14 12a5 7 0 0 1 10 0" fill="#fff8" stroke="#1b3f73" stroke-width="2"/></svg></i>
+    <span><b>Today's Deals</b><br><a data-find="hotel deals">Hotels</a><br><a data-find="flight deals">Flights</a><br><a data-find="electronics deals">Electronics</a></span></div>
+</aside>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const make = (tag, text, to) => { const e = document.createElement(tag); if (text) e.textContent = text; if (to) e.href = to; return e; };
+const find = words => 'https://www.bing.com/search?q=' + encodeURIComponent(words);
+const msn = page => 'https://www.msn.com/en-us/' + page;
+$('day').textContent = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric', year: 'numeric' });
+
+const links = [
+  [['Autos', msn('autos')], ['Business', '/money'], ['Careers', find('careers')], ['City Guides', find('city guides'), 1], ['Entertainment', '/entertainment'], ['Games', msn('play')], ['Health', msn('health')], ['House & Home', msn('lifestyle')]],
+  [['Do-it-yourself Guide', find('do it yourself guide')], ['Kids', find('kids activities')], ['Learning & Research', '/learn', 1], ['Love & Relationships', find('love and relationships')]],
+  [['Music & Radio', '/music'], ['Calendar', '/calendar', 1], ['News', msn('news')], ['Tech & Gadgets', msn('news/technology')], ['Digital Diversions', find('digital photography')], ['Travel', msn('travel'), 1], ['Women', msn('lifestyle')]],
+];
+links.forEach((group, n) => {
+  if (n) $('links').append(make('hr'));
+  for (const [name, to, hot] of group) { const a = make('a', name, to); if (hot) a.className = 'hot'; $('links').append(a); }
+});
+const far = make('div'); far.className = 'far';
+for (const [name, at] of [['US - Spanish', 'es-us'], ['Canada', 'en-ca'], ['Mexico', 'es-mx'], ['UK', 'en-gb'], ['India', 'en-in']]) far.append(make('a', name, 'https://www.msn.com/' + at));
+$('links').append(make('h2', 'MSN Worldwide'), far);
+for (const name of ['Air Tickets', 'Downloads', 'Auctions', 'Go Wireless', 'Buy Books', 'Internet Access Deals', 'Buy Flowers', 'Send Money', 'Buy Music & Movies']) $('find').append(make('a', name, find(name)));
+$('find').append(make('a', 'More\u2026', 'https://www.bing.com/'));
+document.querySelectorAll('[data-find]').forEach(a => a.href = find(a.dataset.find));
+
+// The first words are bold, as they were in 2002.
+function line(story) {
+  const li = make('li'), a = make('a', '', story.link), words = story.title.split(' ');
+  a.append(make('b', words.slice(0, 2).join(' ')), ' ' + words.slice(2).join(' '));
+  li.append(a);
+  return li;
+}
+function picture(url) { const i = make('img'); i.alt = ''; i.src = url; i.onerror = () => i.remove(); return i; }
+
+let hero = [], at = 0;
+function turn(by) {
+  at = (at + by + hero.length) % hero.length;
+  const s = hero[at], pic = $('pic');
+  pic.style.opacity = 0;
+  const large = s.image.replace('/standard/240/', '/standard/800/'), i = new Image();
+  i.onload = () => { if (hero[at] === s) { pic.src = i.src; pic.style.opacity = 1; } };
+  i.onerror = () => { if (i.src !== s.image) i.src = s.image; };
+  i.src = large;
+  $('big').textContent = s.title;
+  $('more').textContent = s.text;
+  $('read').href = s.link;
+  $('read').hidden = false;
+}
+$('turn').children[0].onclick = () => turn(-1);
+$('turn').children[1].onclick = () => turn(1);
+
+const show = {
+  fun(all) {
+    $('today').replaceChildren(...all.slice(0, 4).map(line));
+    $('up').replaceChildren(...all.slice(4, 6).map(line));
+    const s = all.slice(6).find(s => s.image);
+    if (s) { const a = make('a', '', s.link); a.className = 'one'; a.append(picture(s.image), make('span', s.title)); $('one').replaceChildren(a); }
+  },
+  rest(id, all) {
+    const [ul, figure] = [$(id).querySelector('ul'), $(id).querySelector('figure')];
+    const front = all.find(s => s.image);
+    ul.replaceChildren(...all.filter(s => s !== front).slice(0, 4).map(line));
+    if (front) {
+      const span = make('span'), a = make('a', '', front.link), words = make('figcaption', front.title);
+      span.append(picture(front.image)); a.append(span, words); figure.replaceChildren(a);
+    }
+  },
+};
+chrome.webview.addEventListener('message', ({ data: { of, stories } }) => {
+  if (!stories.length) {
+    if (of === 'news') $('big').textContent = 'The news can\u2019t be reached right now.';
+    const ul = of === 'fun' ? $('today') : $(of).querySelector('ul');
+    return ul.replaceChildren(make('div', 'Nothing yet. Refresh to try again.'));
+  }
+  if (of === 'fun') return show.fun(stories);
+  if (of === 'news') {
+    hero = stories.filter(s => s.image).slice(0, 5);
+    stories = stories.filter(s => !hero.includes(s));
+    $('turn').hidden = !hero.length;
+    if (hero.length) turn(0);
+  }
+  show.rest(of, stories);
+});
+const paint = () => chrome.webview.postMessage('paint []');
+paint();
+// Going back may show the page as it was left, without running this again.
+addEventListener('pageshow', e => { if (e.persisted) paint(); });
+chrome.webview.postMessage('news sport money fun');
+</script>
